@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Autenticación Firebase - Vanilla JS</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="container">
+      <h1>Autenticación con Firebase</h1>
+      <nav id="nav-auth" class="nav">
+        <button id="btn-show-login" class="link active" data-target="#view-login">Iniciar sesión</button>
+        <button id="btn-show-signup" class="link" data-target="#view-signup">Crear cuenta</button>
+        <button id="btn-show-reset" class="link" data-target="#view-reset">Recuperar contraseña</button>
+        <button id="btn-show-profile" class="link" data-target="#view-profile" hidden>Perfil</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Login -->
+      <section id="view-login" class="card view visible">
+        <h2>Iniciar sesión</h2>
+        <form id="form-login" autocomplete="on">
+          <label>
+            Correo electrónico
+            <input id="login-email" type="email" required placeholder="tucorreo@ejemplo.com" />
+          </label>
+          <label>
+            Contraseña
+            <input id="login-password" type="password" required placeholder="••••••••" />
+          </label>
+          <button type="submit" class="primary">Entrar</button>
+        </form>
+        <div class="divider"><span>o</span></div>
+        <button id="btn-google" class="google">Continuar con Google</button>
+        <p class="muted">¿No tienes cuenta? <button class="link-inline" data-target="#view-signup">Regístrate</button></p>
+      </section>
+
+      <!-- Signup -->
+      <section id="view-signup" class="card view">
+        <h2>Crear cuenta</h2>
+        <form id="form-signup" autocomplete="on">
+          <label>
+            Correo electrónico
+            <input id="signup-email" type="email" required />
+          </label>
+          <label>
+            Contraseña
+            <input id="signup-password" type="password" required minlength="6" />
+          </label>
+          <button type="submit" class="primary">Registrarme</button>
+        </form>
+        <p class="muted">¿Ya tienes cuenta? <button class="link-inline" data-target="#view-login">Inicia sesión</button></p>
+      </section>
+
+      <!-- Reset -->
+      <section id="view-reset" class="card view">
+        <h2>Recuperar contraseña</h2>
+        <form id="form-reset">
+          <label>
+            Correo electrónico
+            <input id="reset-email" type="email" required />
+          </label>
+          <button type="submit" class="primary">Enviar enlace</button>
+        </form>
+        <p class="muted">¿Recordaste tu contraseña? <button class="link-inline" data-target="#view-login">Inicia sesión</button></p>
+      </section>
+
+      <!-- Profile (protected) -->
+      <section id="view-profile" class="card view">
+        <h2>Perfil</h2>
+        <div id="email-verification" class="banner warning" hidden>
+          <span>Tu correo no está verificado.</span>
+          <button id="btn-send-verification" class="secondary">Reenviar verificación</button>
+        </div>
+
+        <ul class="profile-list">
+          <li><strong>UID:</strong> <span id="profile-uid">-</span></li>
+          <li><strong>Correo:</strong> <span id="profile-email">-</span></li>
+          <li><strong>Verificado:</strong> <span id="profile-verified">-</span></li>
+          <li><strong>Proveedor:</strong> <span id="profile-provider">-</span></li>
+        </ul>
+        <div class="actions">
+          <button id="btn-logout" class="danger">Cerrar sesión</button>
+        </div>
+      </section>
+
+      <output id="toast" class="toast" role="status" aria-live="polite"></output>
+    </main>
+
+    <footer class="container muted center">
+      <small>Hecho con Firebase Authentication</small>
+    </footer>
+
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+  </html>
+
+
